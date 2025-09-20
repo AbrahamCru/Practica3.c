@@ -1,100 +1,98 @@
 #include <stdio.h>
 #include <string.h>
 
-#define TAM 10       // mínimo 10 películas
-#define NUM_DIR 2    // máximo 2 directores por película
+#define TAM 10       
+#define NUM_DIR 2   
 
 struct pelicula {
     char nombre[30];
     char genero[20];
-    int  anio;
+    int  año;
     int  numDirectores;
     char directores[NUM_DIR][30];
 };
 
-// Prototipos
+
 void imprimirInverso(struct pelicula videoteca[], int n);
 void buscarNombre(struct pelicula videoteca[], int n);
-void buscarPorAnio(struct pelicula videoteca[], int n);
+void buscarPorAño(struct pelicula videoteca[], int n);
 void buscarPorGenero(struct pelicula videoteca[], int n);
 void buscarPorDirector(struct pelicula videoteca[], int n);
 
 int main(void) {
     struct pelicula videoteca[TAM];
 
-    // --- Aquí metemos las 10 películas ---
     strcpy(videoteca[0].nombre, "Matrix");
     strcpy(videoteca[0].genero, "Ciencia Ficcion");
-    videoteca[0].anio = 1999;
+    videoteca[0].año = 1999;
     videoteca[0].numDirectores = 2;
     strcpy(videoteca[0].directores[0], "Lana Wachowski");
     strcpy(videoteca[0].directores[1], "Lilly Wachowski");
 
     strcpy(videoteca[1].nombre, "Inception");
     strcpy(videoteca[1].genero, "Accion");
-    videoteca[1].anio = 2010;
+    videoteca[1].año = 2010;
     videoteca[1].numDirectores = 1;
     strcpy(videoteca[1].directores[0], "Christopher Nolan");
 
     strcpy(videoteca[2].nombre, "Interstellar");
     strcpy(videoteca[2].genero, "Ciencia Ficcion");
-    videoteca[2].anio = 2014;
+    videoteca[2].año = 2014;
     videoteca[2].numDirectores = 1;
     strcpy(videoteca[2].directores[0], "Christopher Nolan");
 
     strcpy(videoteca[3].nombre, "Titanic");
     strcpy(videoteca[3].genero, "Drama");
-    videoteca[3].anio = 1997;
+    videoteca[3].año = 1997;
     videoteca[3].numDirectores = 1;
     strcpy(videoteca[3].directores[0], "James Cameron");
 
     strcpy(videoteca[4].nombre, "Avatar");
     strcpy(videoteca[4].genero, "Ciencia Ficcion");
-    videoteca[4].anio = 2009;
+    videoteca[4].año = 2009;
     videoteca[4].numDirectores = 1;
     strcpy(videoteca[4].directores[0], "James Cameron");
 
     strcpy(videoteca[5].nombre, "Gladiador");
     strcpy(videoteca[5].genero, "Accion");
-    videoteca[5].anio = 2000;
+    videoteca[5].año = 2000;
     videoteca[5].numDirectores = 1;
     strcpy(videoteca[5].directores[0], "Ridley Scott");
 
     strcpy(videoteca[6].nombre, "El Padrino");
     strcpy(videoteca[6].genero, "Drama");
-    videoteca[6].anio = 1972;
+    videoteca[6].año = 1972;
     videoteca[6].numDirectores = 1;
     strcpy(videoteca[6].directores[0], "Francis Ford Coppola");
 
     strcpy(videoteca[7].nombre, "Avengers");
     strcpy(videoteca[7].genero, "Accion");
-    videoteca[7].anio = 2012;
+    videoteca[7].año = 2012;
     videoteca[7].numDirectores = 2;
     strcpy(videoteca[7].directores[0], "Anthony Russo");
     strcpy(videoteca[7].directores[1], "Joe Russo");
 
     strcpy(videoteca[8].nombre, "Shrek");
     strcpy(videoteca[8].genero, "Animacion");
-    videoteca[8].anio = 2001;
+    videoteca[8].año = 2001;
     videoteca[8].numDirectores = 2;
     strcpy(videoteca[8].directores[0], "Andrew Adamson");
     strcpy(videoteca[8].directores[1], "Vicky Jenson");
 
     strcpy(videoteca[9].nombre, "Toy Story");
     strcpy(videoteca[9].genero, "Animacion");
-    videoteca[9].anio = 1995;
+    videoteca[9].año = 1995;
     videoteca[9].numDirectores = 1;
     strcpy(videoteca[9].directores[0], "John Lasseter");
 
-    // Mostrar la videoteca en orden inverso al inicio
+
     imprimirInverso(videoteca, TAM);
 
-    // --- Menú interactivo ---
     int opcion;
     do {
-        printf("\n##### MENU #####\n");
+        printf("\nMENUUUUU:)\n");
         printf("1. Buscar por nombre\n");
-        printf("2. Buscar por anio\n");
+        printf("2. Buscar por año\n");
         printf("3. Buscar por genero\n");
         printf("4. Buscar por director\n");
         printf("0. Salir\n");
@@ -103,7 +101,7 @@ int main(void) {
 
         switch(opcion) {
             case 1: buscarNombre(videoteca, TAM); break;
-            case 2: buscarPorAnio(videoteca, TAM); break;
+            case 2: buscarPorAño(videoteca, TAM); break;
             case 3: buscarPorGenero(videoteca, TAM); break;
             case 4: buscarPorDirector(videoteca, TAM); break;
             case 0: printf("Saliendo...\n"); break;
@@ -114,20 +112,17 @@ int main(void) {
     return 0;
 }
 
-// ---------- FUNCIONES ----------
 
-// Mostrar en orden inverso
 void imprimirInverso(struct pelicula videoteca[], int n) {
     printf("\n--- Videoteca (inverso) ---\n");
     for (int i = n-1; i >= 0; i--) {
-        printf("%s (%d) - %s\n", videoteca[i].nombre, videoteca[i].anio, videoteca[i].genero);
+        printf("%s (%d) - %s\n", videoteca[i].nombre, videoteca[i].año, videoteca[i].genero);
         for (int j = 0; j < videoteca[i].numDirectores; j++) {
             printf("  Dir: %s\n", videoteca[i].directores[j]);
         }
     }
 }
 
-// Buscar por nombre
 void buscarNombre(struct pelicula videoteca[], int n) {
     char nombre[30];
     printf("Nombre a buscar: ");
@@ -135,7 +130,7 @@ void buscarNombre(struct pelicula videoteca[], int n) {
 
     for (int i = 0; i < n; i++) {
         if (strcmp(videoteca[i].nombre, nombre) == 0) {
-            printf("Encontrado: %s (%d) - %s\n", videoteca[i].nombre, videoteca[i].anio, videoteca[i].genero);
+            printf("Encontrado: %s (%d) - %s\n", videoteca[i].nombre, videoteca[i].año, videoteca[i].genero);
             for (int j = 0; j < videoteca[i].numDirectores; j++) {
                 printf("  Dir: %s\n", videoteca[i].directores[j]);
             }
@@ -145,22 +140,20 @@ void buscarNombre(struct pelicula videoteca[], int n) {
     printf("No se encontro la pelicula.\n");
 }
 
-// Buscar por anio
-void buscarPorAnio(struct pelicula videoteca[], int n) {
-    int anio, encontrados = 0;
-    printf("Anio a buscar: ");
-    scanf("%d", &anio);
+void buscarPorAño(struct pelicula videoteca[], int n) {
+    int año, encontrados = 0;
+    printf("Año a buscar: ");
+    scanf("%d", &año);
 
     for (int i = 0; i < n; i++) {
-        if (videoteca[i].anio == anio) {
+        if (videoteca[i].año == año) {
             printf("%s - %s\n", videoteca[i].nombre, videoteca[i].genero);
             encontrados++;
         }
     }
-    if (!encontrados) printf("No hay peliculas de ese anio.\n");
+    if (!encontrados) printf("No hay peliculas de ese año.\n");
 }
 
-// Buscar por genero
 void buscarPorGenero(struct pelicula videoteca[], int n) {
     char genero[20];
     int encontrados = 0;
@@ -169,14 +162,13 @@ void buscarPorGenero(struct pelicula videoteca[], int n) {
 
     for (int i = 0; i < n; i++) {
         if (strcmp(videoteca[i].genero, genero) == 0) {
-            printf("%s (%d)\n", videoteca[i].nombre, videoteca[i].anio);
+            printf("%s (%d)\n", videoteca[i].nombre, videoteca[i].año);
             encontrados++;
         }
     }
     if (!encontrados) printf("No hay peliculas de ese genero.\n");
 }
 
-// Buscar por director
 void buscarPorDirector(struct pelicula videoteca[], int n) {
     char director[30];
     int encontrados = 0;
@@ -186,7 +178,7 @@ void buscarPorDirector(struct pelicula videoteca[], int n) {
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < videoteca[i].numDirectores; j++) {
             if (strcmp(videoteca[i].directores[j], director) == 0) {
-                printf("%s (%d) - %s\n", videoteca[i].nombre, videoteca[i].anio, videoteca[i].genero);
+                printf("%s (%d) - %s\n", videoteca[i].nombre, videoteca[i].año, videoteca[i].genero);
                 encontrados++;
             }
         }
